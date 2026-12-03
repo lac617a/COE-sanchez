@@ -142,7 +142,7 @@ export const hygieneToolSchema = z.object({
 export const clinicSchema = z.object({
   name: z.string(),
   shortName: z.string(),
-  /** Marca del logo, p. ej. "COE Dental". */
+  /** Marca del logo, p. ej. "Odontología Sánchez Quintero". */
   brandMark: z.string(),
   tagline: z.string(),
   doctors: z.array(z.object({ name: z.string(), specialty: z.string() })),

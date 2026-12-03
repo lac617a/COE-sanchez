@@ -2,10 +2,10 @@
 
 /*
  * Design tokens — dirección "Clínica editorial" (D10): base monocroma (blanco, grises y
- * negro), serif elegante para títulos y el oro rosa del logo COE Dental como único acento.
+ * negro), serif elegante para títulos y el dorado del logo como único acento.
  * Referencia visual: coedental.pe (lenguaje visual, nunca sus textos ni fotos).
  *
- * El tono del logo (brand-400) solo llega a 2.6:1: se usa para decorar e ilustrar.
+ * El tono del logo (brand-400) solo llega a 2:1: se usa para decorar e ilustrar.
  * Texto de marca sobre claro: brand-600/700. Sobre oscuro: brand-300.
  * Al cambiar colores, verificar contraste: texto ≥ 4.5:1, UI ≥ 3:1.
  */
@@ -20,15 +20,15 @@
   --color-line: rgb(20 20 20 / 0.12); /* separadores */
   --color-line-inverse: rgb(255 255 255 / 0.22);
 
-  /* Marca: oro rosa del logo (muestreado: #a8846c · #ba957c · #d2aa8f) */
-  --color-brand-50: #fbf3ee;
-  --color-brand-100: #f3e3d9;
-  --color-brand-200: #e8cfbf;
-  --color-brand-300: #d2aa8f; /* texto de acento sobre oscuro (8.7:1) */
-  --color-brand-400: #ba957c; /* tono del logo: solo decoración (2.6:1) */
-  --color-brand-500: #9e7860;
-  --color-brand-600: #84624d; /* texto de acento sobre claro (5.5:1) */
-  --color-brand-700: #6b4f3e;
+  /* Marca: dorado del logo (muestreado: #d9b268) */
+  --color-brand-50: #fbf6ea;
+  --color-brand-100: #f5e9cb;
+  --color-brand-200: #ecd7a4;
+  --color-brand-300: #dcb96f; /* texto de acento sobre oscuro (9.8:1) */
+  --color-brand-400: #d9b268; /* tono del logo: solo decoración (2:1) */
+  --color-brand-500: #a8803a;
+  --color-brand-600: #7f5d1c; /* texto de acento sobre claro (6:1) */
+  --color-brand-700: #664a16;
 
   /* Anatomía y materiales (solo ilustración) */
   --color-gum: #f1c3bb;
@@ -308,6 +308,12 @@
 
   .site-header[data-variant="dark"]:not([data-scrolled]) {
     @apply bg-transparent text-white shadow-none backdrop-blur-none;
+  }
+
+  /* Logo: letras blancas sobre la portada oscura, negras cuando la cabecera es blanca. */
+  .site-header[data-variant="dark"]:not([data-scrolled]) .logo-claro,
+  .site-header[data-variant="dark"][data-scrolled] .logo-oscuro {
+    display: none;
   }
 
   /* Portada a todo el ancho con la textura de luz (public/images/hero-bg.webp). */

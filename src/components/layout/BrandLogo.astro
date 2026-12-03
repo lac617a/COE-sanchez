@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+
+import logoLight from "@/assets/brand/logo-horizontal-claro.png";
+import logoDark from "@/assets/brand/logo-horizontal-oscuro.png";
+
+/**
+ * Logo real de la clínica, en horizontal. `claro` va sobre fondo blanco (letras negras) y
+ * `oscuro` sobre fondo negro (letras blancas). `auto`: los dos, y la cabecera muestra el que toca.
+ */
+type Props = { tone?: "claro" | "oscuro" | "auto"; alt: string; class?: string; eager?: boolean };
+
+const { tone = "claro", alt, class: className, eager = false } = Astro.props;
+const loading = eager ? "eager" : "lazy";
+const widths = [240, 480];
+const sizes = "13rem";
+---
+
+{tone !== "oscuro" && (
+  <Image src={logoLight} {alt} {widths} {sizes} {loading} class:list={["logo-claro", className]} />
+)}
+{tone !== "claro" && (
+  <Image src={logoDark} {alt} {widths} {sizes} {loading} class:list={["logo-oscuro", className]} />
+)}

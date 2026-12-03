@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 
 /**
  * Ilustración de portada de cada guía (inicio y cabecera de la guía): trazo de tinta,
- * relleno oro rosa y sombra gris desplazada. viewBox común de 120 × 120.
+ * relleno dorado y sombra gris desplazada. viewBox común de 120 × 120.
  */
 const outline = { stroke: INK, strokeWidth: STROKE, strokeLinejoin: "round" as const };
 const shadow = (d: string) => (

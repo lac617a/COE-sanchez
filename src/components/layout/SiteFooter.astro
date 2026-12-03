@@ -1,9 +1,8 @@
 ---
-import { Image } from "astro:assets";
 import { MessageCircle } from "lucide-react";
 
-import logoMark from "@/assets/brand/logo-mark.png";
 import InstagramIcon from "@/components/icons/InstagramIcon.astro";
+import BrandLogo from "@/components/layout/BrandLogo.astro";
 import { clinic } from "@/lib/content";
 import { GUIDES_BASE } from "@/lib/guides";
 import {
@@ -115,7 +114,7 @@ const COLUMNS: Array<{ title: string; links: FooterLink[] }> = [
       <p>
         © {new Date().getFullYear()} {clinic.name}. Todos los derechos reservados.
       </p>
-      <Image src={logoMark} alt="" width={48} class="h-6 w-auto opacity-80" />
+      <BrandLogo alt="" class="h-9 w-auto" />
     </div>
   </div>
 </footer>

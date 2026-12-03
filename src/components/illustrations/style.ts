@@ -1,6 +1,6 @@
 /**
  * Lenguaje de ilustración "clínica editorial" (docs/design-references.md, D10):
- * trazo de tinta, rellenos blancos y grises con sombra desplazada, y el oro rosa del logo
+ * trazo de tinta, rellenos blancos y grises con sombra desplazada, y el dorado del logo
  * como acento. Colores por variable CSS: al cambiar la paleta, cambian solas.
  */
 export const INK = "var(--color-ink)";

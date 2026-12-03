@@ -2,8 +2,9 @@
 import { Image } from "astro:assets";
 import { CalendarClock, Menu, MessageCircle, Phone, X } from "lucide-react";
 
-import logoMark from "@/assets/brand/logo-mark.png";
 import InstagramIcon from "@/components/icons/InstagramIcon.astro";
+import logoTooth from "@/assets/brand/logo-diente.png";
+import BrandLogo from "@/components/layout/BrandLogo.astro";
 import { TextSizeToggle } from "@/components/layout/text-size-toggle";
 import { clinic } from "@/lib/content";
 import { isCurrent, MAIN_NAV } from "@/lib/nav";
@@ -26,12 +27,21 @@ const instagramUrl = clinicInstagramUrl();
 <header class="site-header" data-variant={variant} data-site-header>
   <div class="container-page flex items-center justify-between gap-4 py-3 sm:py-4">
     <a href="/" class="flex tap shrink-0 items-center no-underline">
-      <Image
-        src={logoMark}
-        alt={`${clinic.brandMark}, ${clinic.name}. Ir al inicio`}
-        width={120}
-        loading="eager"
-        class="h-11 w-auto sm:h-12"
+      {/* En las guías, el botón A / A+ no deja espacio en el celular: ahí va solo el diente. */}
+      {textSize && (
+        <Image
+          src={logoTooth}
+          alt={`${clinic.brandMark}. Ir al inicio`}
+          width={96}
+          loading="eager"
+          class="h-10 w-auto sm:hidden"
+        />
+      )}
+      <BrandLogo
+        tone={variant === "dark" ? "auto" : "claro"}
+        alt={`${clinic.brandMark}. Ir al inicio`}
+        eager
+        class={textSize ? "h-10 w-auto max-sm:hidden sm:h-12" : "h-10 w-auto sm:h-12"}
       />
     </a>
 
@@ -58,14 +68,9 @@ const instagramUrl = clinicInstagramUrl();
   data-menu
 >
   <div class="flex min-h-full flex-col px-5 pt-4 pb-8">
-    <div class="relative flex items-center justify-center">
+    <div class="relative flex items-center pr-12">
       <a href="/" class="flex tap items-center no-underline">
-        <Image
-          src={logoMark}
-          alt={`${clinic.brandMark}. Ir al inicio`}
-          width={120}
-          class="h-12 w-auto"
-        />
+        <BrandLogo alt={`${clinic.brandMark}. Ir al inicio`} class="h-10 w-auto" />
       </a>
       <button
         type="button"
