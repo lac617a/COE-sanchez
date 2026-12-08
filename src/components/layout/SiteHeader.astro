@@ -128,19 +128,18 @@ const instagramUrl = clinicInstagramUrl();
           WhatsApp
         </a>
       )}
+      {instagramUrl && (
+        <a
+          href={instagramUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+          class="flex min-h-11 items-center gap-2 no-underline hover:underline"
+        >
+          <InstagramIcon class="size-4" />
+          Instagram
+        </a>
+      )}
     </div>
-
-    {instagramUrl && (
-      <a
-        href={instagramUrl}
-        rel="noopener noreferrer"
-        target="_blank"
-        class="mt-6 grid tap place-items-center self-start"
-      >
-        <InstagramIcon class="size-5" />
-        <span class="sr-only">Instagram de la clínica</span>
-      </a>
-    )}
   </div>
 </dialog>
 

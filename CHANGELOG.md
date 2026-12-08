@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.0.26 — 2026-12-08
+
+- Se alinea el enlace de Instagram con los datos de contacto del menú.
+
 ## 0.0.25 — 2026-12-08
 
 - Se incorpora a Silvi, auxiliar de odontología, en la sección del equipo.
