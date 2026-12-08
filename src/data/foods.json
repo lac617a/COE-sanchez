@@ -1,7 +1,7 @@
 [
   {
     "id": "caramelos-duros",
-    "name": "Caramelos duros",
+    "name": "Dulces o caramelos duros",
     "verdict": "evitar",
     "reason": "Son duros: pueden despegar un bracket o doblar el arco."
   },
@@ -27,13 +27,13 @@
     "id": "palomitas",
     "name": "Crispetas o palomitas de maíz",
     "verdict": "evitar",
-    "reason": "Los granos duros y las cáscaras se atoran en los brackets."
+    "reason": "Los granos duros y las cáscaras pueden quedar atrapados en los brackets."
   },
   {
     "id": "elote-mazorca",
     "name": "Mazorca",
     "verdict": "evitar",
-    "reason": "Morder la mazorca puede despegar los brackets de enfrente.",
+    "reason": "Morder la mazorca puede despegar los brackets de los dientes de adelante.",
     "tip": "Desgránela con un cuchillo y cómala con cuchara."
   },
   {
@@ -62,7 +62,7 @@
   },
   {
     "id": "gomitas",
-    "name": "Gomitas y caramelos masticables",
+    "name": "Gomitas y dulces masticables",
     "verdict": "evitar",
     "reason": "Son pegajosos: se quedan en los brackets y jalan el aparato."
   },
@@ -102,10 +102,10 @@
   },
   {
     "id": "pizza-orilla",
-    "name": "Orilla de pizza y pan crujiente",
+    "name": "Borde de pizza y pan crujiente",
     "verdict": "cuidado",
     "reason": "La parte dura puede despegar brackets.",
-    "tip": "Corta en trozos pequeños o deja la orilla."
+    "tip": "Corte en trozos pequeños o deje el borde."
   },
   {
     "id": "carnes-con-hueso",
@@ -160,7 +160,7 @@
   },
   {
     "id": "platano",
-    "name": "Plátano",
+    "name": "Plátano maduro cocido",
     "verdict": "si",
     "reason": "Es suave y no se pega."
   },

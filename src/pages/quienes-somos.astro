@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import {
   BookOpenCheck,
   Clock,
@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import logoFull from "@/assets/brand/logo-completo-oscuro.png";
+import silviPhoto from "@/assets/fotos/silvi-auxiliar.jpg";
 import PageHero from "@/components/landing/PageHero.astro";
 import PhotoSlot from "@/components/landing/PhotoSlot.astro";
 import { PHOTOS } from "@/data/photos";
@@ -29,6 +30,11 @@ const DOCTOR_PHOTOS: Record<string, Photo> = {
 
 const whatsappUrl = clinicWhatsappUrl();
 const phoneUrl = clinicPhoneUrl();
+const receptionPoster = await getImage({
+  src: PHOTOS.clinicReception.src,
+  width: 700,
+  format: "webp",
+});
 
 const VALUES = [
   {
@@ -75,21 +81,27 @@ const VALUES = [
       experiencia clínica con laboratorio propio y tecnología 3D para planificar cada tratamiento a
       la medida de cada paciente.
     </p>
-    <PhotoSlot
-      slot="aside"
-      {...PHOTOS.drJose}
-      label="el equipo en consulta"
-      tone="dark"
-      class="aspect-[4/3]"
-      eager
-    />
+    <figure slot="aside">
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster={receptionPoster.src}
+        aria-label="Recorrido por el consultorio"
+        class="aspect-[4/3] w-full rounded-[var(--radius-card)] bg-black object-cover"
+      >
+        <source src="/videos/consultorio.mp4" type="video/mp4" />
+        <a href="/videos/consultorio.mp4">Ver el recorrido por el consultorio</a>
+      </video>
+      <figcaption class="mt-2 text-sm text-white/80">Conozca nuestro consultorio</figcaption>
+    </figure>
   </PageHero>
 
   <!-- Equipo -->
   <section aria-labelledby="equipo" class="container-page py-16 sm:py-24">
     <p class="eyebrow">Nuestro equipo</p>
     <h2 id="equipo" class="section-title mt-2">
-      Los especialistas detrás de su sonrisa
+      El equipo detrás de su sonrisa
     </h2>
     <ul class="mt-10 grid gap-6 md:grid-cols-2">
       {clinic.doctors.map((doctor) => (
@@ -106,7 +118,31 @@ const VALUES = [
           </div>
         </li>
       ))}
+      <li class="card-gray flex gap-4 overflow-hidden p-3 sm:gap-6">
+        <PhotoSlot
+          src={silviPhoto}
+          alt="Silvi, integrante del equipo de la clínica."
+          label="Silvi"
+          position="50% 35%"
+          class="aspect-[9/16] w-32 shrink-0 rounded-[1rem] sm:w-44"
+          sizes="11rem"
+        />
+        <div class="self-center py-4 pr-2">
+          <h3 class="font-display text-3xl font-normal">Silvi</h3>
+          <p class="mt-1 text-ink-muted">Auxiliar de odontología</p>
+        </div>
+      </li>
     </ul>
+  </section>
+
+  <section aria-labelledby="espacios" class="container-page pb-16 sm:pb-24">
+    <h2 id="espacios" class="section-title">
+      Nuestros espacios
+    </h2>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2">
+      <PhotoSlot {...PHOTOS.clinicReception} label="recepción" class="aspect-[4/3]" />
+      <PhotoSlot {...PHOTOS.clinicRoom} label="sala de atención" class="aspect-[4/3]" />
+    </div>
   </section>
 
   <!-- Lo que nos define -->

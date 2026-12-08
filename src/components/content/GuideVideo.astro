@@ -1,0 +1,93 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+
+import { getImage } from "astro:assets";
+import { Clock, PlayCircle } from "lucide-react";
+
+import { getVideo } from "@/data/videos";
+
+import type { VideoId } from "@/data/videos";
+
+/**
+ * A clinic how-to video. Data fetching stays light for patients on mobile data:
+ * with a cover image nothing is downloaded until they press play (preload="none");
+ * without one, only the metadata and first frame load.
+ * Renders nothing until the clinic adds the file (a placeholder shows in development).
+ */
+type Props = { id: VideoId };
+
+const video = getVideo(Astro.props.id);
+const isDev = import.meta.env.DEV;
+
+let src: string | undefined;
+if (video.file) {
+  const onDisk = path.join(process.cwd(), "public", "videos", video.file);
+  if (!fs.existsSync(onDisk)) {
+    throw new Error(`Video "${video.id}": public/videos/${video.file} does not exist.`);
+  }
+  src = `/videos/${video.file}`;
+}
+
+const poster = video.poster
+  ? (await getImage({ src: video.poster, width: 720, format: "webp" })).src
+  : undefined;
+const vertical = (video.orientation ?? "vertical") === "vertical";
+---
+
+{src ? (
+  <figure class:list={["my-8", vertical && "mx-auto max-w-[22rem]"]}>
+    <video
+      controls
+      playsinline
+      preload={poster ? "none" : "metadata"}
+      poster={poster}
+      class:list={[
+        "w-full rounded-[var(--radius-card)] bg-ink object-cover",
+        vertical ? "aspect-[9/16]" : "aspect-video",
+      ]}
+    >
+      <source src={poster ? src : `${src}#t=0.1`} type="video/mp4" />
+      {video.captions && (
+        <track
+          kind="captions"
+          src={`/videos/${video.captions}`}
+          srclang="es"
+          label="Español"
+          default
+        />
+      )}
+      <a href={src}>Ver el video: {video.title}</a>
+    </video>
+    <figcaption class="mt-3">
+      <span class="block font-bold text-ink">{video.title}</span>
+      <span class="mt-1 block text-base text-ink-muted">{video.description}</span>
+      {(video.kind ?? "guia") === "guia" && video.review !== "revisado" && (
+        <span class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-caution/50 bg-caution-soft px-3 py-0.5 text-sm font-bold text-caution">
+          <Clock aria-hidden="true" className="size-4" />
+          Pendiente de revisión clínica
+        </span>
+      )}
+    </figcaption>
+  </figure>
+) : (
+  isDev && (
+    <div
+      class:list={[
+        "my-8 grid place-items-center rounded-[var(--radius-card)] border-2 border-dashed border-ink/25 bg-canvas-soft p-6 text-center",
+        vertical ? "mx-auto aspect-[9/16] max-w-[14rem]" : "aspect-video",
+      ]}
+    >
+      <span>
+        <PlayCircle
+          aria-hidden="true"
+          className="mx-auto size-10 text-ink-muted"
+          strokeWidth={1.5}
+        />
+        <span class="mt-3 block text-sm font-bold text-ink">Video pendiente</span>
+        <span class="mt-1 block text-sm text-ink-muted">{video.title}</span>
+        <span class="mt-2 block text-xs text-ink-muted">Solo se ve en desarrollo</span>
+      </span>
+    </div>
+  )
+)}

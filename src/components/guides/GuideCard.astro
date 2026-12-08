@@ -1,6 +1,14 @@
 ---
 import { ArrowUpRight } from "lucide-react";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 
+import consultation from "@/assets/fotos/dra-lorena-consulta.jpg";
+import aligners from "@/assets/fotos/alineapro-caja.jpg";
+import food from "@/assets/guias/alimentacion-ia.png";
+import hygieneKit from "@/assets/guias/kit-higiene-ia.png";
+import brushing from "@/assets/videos/cepillado-clinica.jpg";
+import wax from "@/assets/videos/cera.jpg";
 import { GuideArt } from "@/components/illustrations/guide-art";
 import { guideUrl } from "@/lib/guides";
 
@@ -11,6 +19,15 @@ type Props = { guide: Guide; number: number; featured?: boolean };
 
 const { guide, number, featured = false } = Astro.props;
 const { slug, title, lead } = guide.data;
+const guideImages: Record<string, { src: ImageMetadata; position?: string }> = {
+  "primeros-dias": { src: consultation, position: "50% 35%" },
+  cepillado: { src: brushing, position: "50% 35%" },
+  "kit-de-higiene": { src: hygieneKit },
+  alimentos: { src: food },
+  urgencias: { src: wax, position: "50% 35%" },
+  alineadores: { src: aligners },
+};
+const guideImage = guideImages[slug];
 ---
 
 <article
@@ -21,15 +38,22 @@ const { slug, title, lead } = guide.data;
 >
   <div
     class:list={[
-      "grid place-items-center rounded-[1.25rem] bg-white py-6",
-      featured ? "md:order-2 md:w-2/5 md:py-10" : "mb-6",
+      "overflow-hidden rounded-[1.25rem] bg-white",
+      featured ? "mb-6 md:order-2 md:mb-0 md:w-2/5" : "mb-6",
     ]}
   >
-    <GuideArt
-      slug={slug}
-      decorative
-      className={`parallax size-24 [--parallax:0.75rem] ${featured ? "md:size-36" : ""}`}
-    />
+    {guideImage ? (
+      <Image
+        src={guideImage.src}
+        alt=""
+        class:list={["h-40 w-full object-cover", featured && "md:h-64"]}
+        style={`object-position: ${guideImage.position ?? "center"}`}
+      />
+    ) : (
+      <div class="grid h-40 place-items-center">
+        <GuideArt slug={slug} decorative className="size-24" />
+      </div>
+    )}
   </div>
   <div class="flex flex-1 flex-col">
     <div class="flex items-center gap-3">

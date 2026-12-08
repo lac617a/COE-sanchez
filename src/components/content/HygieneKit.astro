@@ -1,0 +1,25 @@
+---
+import { getImage } from "astro:assets";
+
+import { HygieneKitGuide } from "@/components/content/hygiene-kit-guide";
+import { HYGIENE_PHOTOS } from "@/data/hygiene-photos";
+
+import type { KitPhoto } from "@/components/content/hygiene-kit-guide";
+import type { HygieneTool } from "@/lib/content";
+
+/** Resolves the optimized kit photos at build time, then renders the React cards. */
+type Props = { group: HygieneTool["group"] };
+
+const photos: Partial<Record<HygieneTool["id"], KitPhoto>> = {};
+for (const [id, image] of Object.entries(HYGIENE_PHOTOS)) {
+  if (!image) continue;
+  const optimized = await getImage({ src: image, width: 480, format: "webp" });
+  photos[id as HygieneTool["id"]] = {
+    src: optimized.src,
+    width: Number(optimized.attributes.width ?? 480),
+    height: Number(optimized.attributes.height ?? Math.round((480 * image.height) / image.width)),
+  };
+}
+---
+
+<HygieneKitGuide group={Astro.props.group} photos={photos} />

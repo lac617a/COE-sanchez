@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight, Check, ChevronDown, MessageCircle, Phone } from "lucide-react";
 
+import GuideVideo from "@/components/content/GuideVideo.astro";
 import ArrowLink from "@/components/landing/ArrowLink.astro";
 import PageHero from "@/components/landing/PageHero.astro";
 import PhotoSlot from "@/components/landing/PhotoSlot.astro";
@@ -153,6 +154,17 @@ const photo = SERVICE_PHOTOS[service.slug];
           Ver guías
         </span>
       </a>
+    </section>
+  )}
+
+  {/* Clinic how-to videos for this treatment (hidden until the clinic adds the file). */}
+  {service.videos && service.videos.length > 0 && (
+    <section aria-label="Videos" class="container-page pt-4 pb-8">
+      <div class="grid justify-center gap-8 sm:grid-cols-2">
+        {service.videos.map((id) => (
+          <GuideVideo id={id} />
+        ))}
+      </div>
     </section>
   )}
 

@@ -1,7 +1,7 @@
 import { ArrowRight, ChevronDown, Clock, RefreshCw } from "lucide-react";
 
-import { HygieneToolIllustration } from "@/components/illustrations/hygiene-tools";
 import { fillParams, hygieneTools } from "@/lib/content";
+import { cn } from "@/lib/cn";
 
 import type { HygieneTool } from "@/lib/content";
 
@@ -10,28 +10,47 @@ import type { HygieneTool } from "@/lib/content";
  * "Cómo se usa" va plegado (<details> nativo) para que la página no abrume;
  * el texto sigue en el HTML del servidor. Los {parametros} se llenan con clinical-params.json.
  */
-export function HygieneKitGuide({ group }: { group: HygieneTool["group"] }) {
+/** An optimized kit photo, resolved by HygieneKit.astro. */
+export type KitPhoto = { src: string; width: number; height: number };
+
+type Props = {
+  group: HygieneTool["group"];
+  /** Real photos by tool; tools without one are shown as text cards. */
+  photos?: Partial<Record<HygieneTool["id"], KitPhoto>>;
+};
+
+export function HygieneKitGuide({ group, photos = {} }: Props) {
   const tools = hygieneTools.filter((tool) => tool.group === group);
 
   return (
     <ul className="my-6 grid list-none gap-4 pl-0 sm:grid-cols-2">
       {tools.map((tool) => (
         <li key={tool.id}>
-          <ToolCard tool={tool} />
+          <ToolCard tool={tool} photo={photos[tool.id]} />
         </li>
       ))}
     </ul>
   );
 }
 
-function ToolCard({ tool }: { tool: HygieneTool }) {
+function ToolCard({ tool, photo }: { tool: HygieneTool; photo?: KitPhoto }) {
   return (
     <article className="card-soft flex h-full flex-col p-5">
-      <div className="flex items-center justify-center rounded-[1.125rem] bg-white px-3 py-5">
-        <HygieneToolIllustration tool={tool.id} className="h-14 w-auto max-w-full" />
-      </div>
+      {photo ? (
+        <div className="flex items-center justify-center overflow-hidden rounded-[1.125rem] bg-white">
+          <img
+            src={photo.src}
+            width={photo.width}
+            height={photo.height}
+            alt={tool.name}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/3] w-full object-contain"
+          />
+        </div>
+      ) : null}
 
-      <h3 className="mt-4 mb-0 text-xl">{tool.name}</h3>
+      <h3 className={cn(photo && "mt-4", "mb-0 text-xl")}>{tool.name}</h3>
       <p className="mt-1 text-ink-muted">{fillParams(tool.purpose)}</p>
 
       {(tool.when || tool.replace) && (

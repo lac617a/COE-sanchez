@@ -1,5 +1,6 @@
 ---
 import PageHero from "@/components/landing/PageHero.astro";
+import TreatmentPrices from "@/components/landing/TreatmentPrices.astro";
 import ServiceCard from "@/components/landing/ServiceCard.astro";
 import { CATEGORIES, servicesByCategory } from "@/data/services";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -57,4 +58,5 @@ const categories = Object.entries(CATEGORIES) as Array<
       </div>
     </section>
   ))}
+  <TreatmentPrices />
 </BaseLayout>

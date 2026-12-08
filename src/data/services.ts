@@ -1,10 +1,11 @@
+import type { VideoId } from "@/data/videos";
+
 /**
  * Especialidades de la clínica (páginas /especialidades/[slug]).
  *
  * Fuente: la lista de servicios de odontosanchezquintero.com (noviembre 2026), reescrita.
  * BORRADOR: la clínica debe revisar cada texto antes de publicar.
- * Publicidad odontológica (Ley 35 de 1989, arts. 51 a 53): nada de precios, promociones,
- * "garantizado", antes y después, testimonios ni comparaciones con otros consultorios.
+ * Use only confirmed prices and conditions; clinical and legal review is required before publication.
  */
 
 export type ServiceCategory = "ortodoncia" | "estetica" | "integral";
@@ -26,6 +27,8 @@ export type Service = {
   faqs: Array<{ q: string; a: string }>;
   /** Guías de cuidado relacionadas (slugs de src/content/guias). */
   guides: string[];
+  /** Clinic how-to videos for this treatment (ids from src/data/videos.ts). */
+  videos?: VideoId[];
 };
 
 export const CATEGORIES: Record<ServiceCategory, { title: string; lead: string }> = {
@@ -115,7 +118,8 @@ export const services: Service[] = [
       },
       ...COMMON_FAQS,
     ],
-    guides: [],
+    guides: ["alineadores"],
+    videos: ["alineadores"],
   },
   {
     slug: "ortodoncia-autoligado",

@@ -1,4 +1,9 @@
 import bracesPhoto from "@/assets/brand/ortodoncia-brackets.jpg";
+import alineaproBag from "@/assets/fotos/alineapro-bolsa.jpg";
+import selfLigatingBraces from "@/assets/fotos/brackets-autoligado.jpg";
+import clinicReception from "@/assets/fotos/consultorio-recepcion.jpg";
+import clinicRoom from "@/assets/fotos/consultorio-sala.jpg";
+import digitalPlanning from "@/assets/fotos/planificacion-3d-verde.jpg";
 import drJose from "@/assets/fotos/dr-jose-david-quintero.jpg";
 import draLorena from "@/assets/fotos/dra-lorena-sanchez.jpg";
 import pacienteEstetica from "@/assets/fotos/paciente-estetica.jpg";
@@ -16,6 +21,27 @@ import type { ImageMetadata } from "astro";
 export type Photo = { src: ImageMetadata; alt: string; position?: string };
 
 export const PHOTOS = {
+  alineaproBag: {
+    src: alineaproBag,
+    alt: "Bolsa de AlineaPro, la marca de alineadores de la clínica.",
+    position: "50% 65%",
+  },
+  selfLigatingBraces: {
+    src: selfLigatingBraces,
+    alt: "Brackets de autoligado en los dientes de una paciente.",
+  },
+  clinicReception: {
+    src: clinicReception,
+    alt: "Recepción de la Clínica Odontológica Sánchez Quintero.",
+  },
+  clinicRoom: {
+    src: clinicRoom,
+    alt: "Sala de atención de la clínica.",
+  },
+  digitalPlanning: {
+    src: digitalPlanning,
+    alt: "Modelo digital de dientes para la planificación de un diseño de sonrisa.",
+  },
   drJose: {
     src: drJose,
     alt: "El Dr. José David Quintero atiende a una paciente en el consultorio.",
@@ -52,10 +78,11 @@ export const PHOTOS = {
 
 /** Foto de cada especialidad (si no hay, se ve el hueco con marco). */
 export const SERVICE_PHOTOS: Partial<Record<string, Photo>> = {
-  "ortodoncia-autoligado": PHOTOS.pacienteOrtodoncia,
+  "ortodoncia-invisible": PHOTOS.alineaproBag,
+  "ortodoncia-autoligado": PHOTOS.selfLigatingBraces,
   "flow-jac-system": PHOTOS.pacienteOrtodoncia,
   "ortodoncia-convencional": PHOTOS.brackets,
-  "diseno-de-sonrisa-digital": PHOTOS.pacienteEstetica,
+  "diseno-de-sonrisa-digital": PHOTOS.digitalPlanning,
   "microdiseno-de-sonrisa": PHOTOS.sonrisaEstetica,
   "lentes-ceramicos": PHOTOS.sonrisaIntraoral,
   "lentes-ceromeros-impresos-3d": PHOTOS.sonrisaEstetica,

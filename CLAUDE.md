@@ -4,7 +4,7 @@
 
 ## Qué es este proyecto
 
-Sitio web completo de la **Clínica Odontológica Sánchez Quintero** (logo: Odontología Sánchez Quintero, en `src/assets/brand`; se usa con `BrandLogo`), Calle 33 # 28-22, La Aurora, Bucaramanga. Una sola web en Astro con:
+Sitio web completo de la **Clínica Odontológica Sánchez Quintero** (logo: Odontología Sánchez Quintero, en `src/assets/brand`; se usa con `BrandLogo`), Calle 33 # 28-18, La Aurora, Bucaramanga. Una sola web en Astro con:
 
 - **Landing de la clínica:** `/`, `/quienes-somos`, `/especialidades` y `/especialidades/[slug]`.
 - **Guía de ortodoncia para pacientes** (antes un proyecto Next.js aparte, en `../guia`): `/guias` y `/guias/[slug]`. El paciente llega escaneando un código QR en la clínica.
@@ -72,7 +72,7 @@ Fotos de la clínica en `src/assets/fotos` y su uso en `src/data/photos.ts` (`PH
 
 1. **Guías:** se aplican todas las reglas de contenido clínico de `../guia/CLAUDE.md` (no inventar datos clínicos, valores discutidos con `<Param />`, nada de fármacos ni dosis, metadatos `review` y `sources` obligatorios, `ClinicalDisclaimer` y `ReviewStamp` en cada guía). Solo la Dra. Lorena Sánchez Lázaro marca una guía como `revisado`.
 2. **Especialidades (`src/data/services.ts`):** son un **borrador** basado en los servicios que publica la clínica en odontosanchezquintero.com. La clínica debe revisarlos antes de publicar.
-3. **Publicidad odontológica (Ley 35 de 1989, arts. 51 a 53):** nada de precios, promociones, "garantizado", antes y después, testimonios ni comparaciones con otros consultorios. Las cifras de la portada salen de los datos del sitio, no se inventan.
+3. **Información comercial:** mostrar solo precios confirmados y sus condiciones, sin promociones, promesas de resultados, antes y después, testimonios ni comparaciones con otros consultorios. Mantener los precios fuera de las guías. La clínica debe validar la información y su presentación con su asesor jurídico antes de publicarla. Las cifras de la portada salen de los datos del sitio, no se inventan.
 4. **Formularios:** no recoger datos personales. El contacto es por WhatsApp o teléfono; los mensajes prellenados nunca incluyen datos del paciente.
 
 ## Estilo de redacción

@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Instagram media pending clinic consent (see docs/HANDOFF.md §4.C)
+media/
